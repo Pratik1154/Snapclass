@@ -1,0 +1,24 @@
+streamlit #Frontend lib 
+# utilities 
+numpy
+pandas 
+
+# FACE RECOGNITION 
+scikit-learn
+dlib-bin
+
+git+https://github.com/ageitgey/face_recognition_models # Face point lengths, vector 
+setuptools<70.0.0
+
+supabase
+bcrypt
+
+
+segno #QR Code generatoin of url
+pillow #Used to image dealing preprocess
+
+
+
+librosa #manages audio file
+resemblyzer #embedding maker for voice data 
+
