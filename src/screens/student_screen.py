@@ -110,7 +110,7 @@ def student_screen():
     st.space()
     st.space()
 
-    show_registration = False
+    show_registration = st.session_state.get('show_registration', False)
     photo_source = st.camera_input('Position your face in the center')
 
     if photo_source:
@@ -133,12 +133,13 @@ def student_screen():
                         st.session_state.is_logged_in = True
                         st.session_state.user_role = 'student'
                         st.session_state.student_data = student
-                        st.toast(f'Welcome Back {student['name']}')
+                        st.session_state.pop('show_registration', None)
+                        st.toast(f"Welcome Back {student['name']}")
                         time.sleep(1)
                         st.rerun()
                 else:
                     st.info("Face not recognized ! You might be a new student !")
-                    show_registration = True
+                    st.session_state['show_registration'] = True
     if show_registration:
         with st.container(border=True):
             st.header('Register new Profile')
@@ -153,7 +154,7 @@ def student_screen():
             except Exception:
                 st.error('Audio Data failed !')
             
-            if st.button('Create a Account', type='primary'): # taking embedding and matching whee
+            if st.button('Create a Account', type='primary', key='create_account'): # taking embedding and matching whee
                 if new_name:
                     with st.spinner('Creating Profile..'):
                         img = np.array(Image.open(photo_source))
@@ -161,7 +162,7 @@ def student_screen():
                         if encodings:  
                             face_emb = encodings[0].tolist()
 
-                            voice_emd = None
+                            voice_emb = None
                             if audio_data:
                                 voice_emb = get_voice_embedding(audio_data.read())
                             
@@ -172,7 +173,8 @@ def student_screen():
                                 st.session_state.is_logged_in = True
                                 st.session_state.user_role = 'student'
                                 st.session_state.student_data = response_data[0]
-                                st.toast(f'Profile Created! Hi {new_name}')
+                                st.session_state.pop('show_registration', None)
+                                st.toast(f"Profile Created! Hi {new_name}")
                                 time.sleep(1)
                                 st.rerun()
                         else:
